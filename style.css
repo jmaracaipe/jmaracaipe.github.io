@@ -306,6 +306,8 @@ a { color: inherit; }
 }
 .contact .mail:hover { text-decoration-color: #fff; }
 .contact .fine { margin-top: clamp(72px, 12vh, 140px); font-size: 0.875rem; color: var(--on-violet-2); }
+.contact .notice { margin-top: 8px; max-width: 70ch; }
+.contact .notice a { color: #fff; text-underline-offset: 3px; }
 .contact ::selection { background: #fff; color: var(--violet-ink); }
 .contact :focus-visible { outline-color: #fff; }
 
