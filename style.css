@@ -79,6 +79,12 @@ a { color: inherit; }
 .top nav { display: flex; gap: clamp(14px, 2.4vw, 32px); }
 .top nav a { font-size: 0.9375rem; text-decoration: none; color: var(--ink-2); transition: color 160ms ease-out; }
 .top nav a:hover { color: var(--ink); }
+.top nav .lang {
+  padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink);
+  transition: border-color 160ms ease-out, background-color 160ms ease-out;
+}
+.top nav .lang:hover { border-color: var(--ink); background: #fff; }
 
 /* shared */
 .btn {
@@ -305,7 +311,7 @@ a { color: inherit; }
 
 /* phones and small tablets */
 @media (max-width: 860px) {
-  .top nav a:not([href="#contato"]) { display: none; }
+  .top nav a:not([href="#contato"]):not(.lang) { display: none; }
   .hero-text, .fan, .project-head > *, .project-head > .desc, .project-head > .link, .portrait, .about-text { grid-column: 1 / -1; grid-row: auto; }
   .hero h1 { font-size: 2.5rem; }
   .fan { --chip-w: 88px; --chip-h: 280px; --spread: 0.85; --rest-x: 8; --rest-y: -3; margin-top: 8px; }

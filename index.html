@@ -3,6 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- lang-redirect: visitors whose browser language and time zone are not Portuguese-speaking go to /en/; a manual PT/EN choice wins -->
+<script>
+  (function () {
+    var choice; try { choice = localStorage.getItem('lang'); } catch (e) {}
+    if (choice === 'pt') return;
+    var english = choice === 'en';
+    if (!choice) {
+      var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      var ptLang = langs.some(function (l) { return String(l).toLowerCase().slice(0, 2) === 'pt'; });
+      var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      var ptZone = /^(America\/(Sao_Paulo|Fortaleza|Recife|Bahia|Belem|Maceio|Araguaina|Santarem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Eirunepe|Noronha)|Europe\/Lisbon|Atlantic\/(Azores|Madeira)|Africa\/(Luanda|Maputo))$/.test(tz);
+      english = !ptLang && !ptZone;
+    }
+    if (english) location.replace('en/' + location.hash);
+  })();
+</script>
+<!-- /lang-redirect -->
+<link rel="alternate" hreflang="pt-BR" href="https://jmaracaipe.github.io/">
+<link rel="alternate" hreflang="en" href="https://jmaracaipe.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://jmaracaipe.github.io/">
 <title>João Marcos Maracaipe · Identidade visual e social media</title>
 <meta name="description" content="Portfólio de João Marcos Maracaipe: identidades visuais completas, do símbolo ao feed.">
 <meta name="theme-color" content="#F4F4F2">
@@ -26,6 +46,7 @@
     <a href="#social">Social media</a>
     <a href="#sobre">Sobre</a>
     <a href="#contato">Contato</a>
+    <a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" aria-label="English version">EN</a>
   </nav>
 </header>
 
@@ -404,6 +425,11 @@
     select(step(d));
   });
   fan.addEventListener('pointermove', () => fan.classList.remove('kbd'));
+
+  // Language switch: a manual choice is remembered and overrides the automatic detection.
+  document.querySelectorAll('[data-lang]').forEach(a => a.addEventListener('click', () => {
+    try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {}
+  }));
 
   // Social media client tabs: without JS every panel shows; with JS one at a time.
   const tabs = [...document.querySelectorAll('.clients [role=tab]')];
